@@ -257,45 +257,50 @@ pnpm test:coverage    # 運行帶覆蓋率的測試
 
 ### CLI 命令
 
-> **注意**: 請使用 `pnpm exec tsx src/cli/index.ts <command>` 或 `node dist/cli/index.js <command>` 運行命令，避免選項解析問題。
-
 ```bash
 # 進入項目目錄
 cd system-monitor
 
-# 正確的運行方式
+# 運行方式（推薦）
+pnpm dev status              # 開發模式（等同於 tsx src/cli/index.ts status）
+pnpm start                   # 運行構建後的版本
+
+# 其他的運行方式
 pnpm exec tsx src/cli/index.ts status
 pnpm exec tsx src/cli/index.ts bcache -p hour
 
-# 構建後運行
+# 構建
 pnpm build
-node dist/cli/index.js status
+
+# 其他運行方式
+pnpm exec tsx src/cli/index.ts status
+node dist/cli/index.mjs status
 ```
 
 #### 可用命令
 
 | 命令 | 描述 | 範例 |
 |-----|------|------|
-| `status` | 顯示系統資源狀態 | `pnpm exec tsx src/cli/index.ts status` |
-| `status --json` | JSON 格式輸出 | `pnpm exec tsx src/cli/index.ts status --json` |
-| `status -r <path>` | 指定 rocm-smi 路徑 | `pnpm exec tsx src/cli/index.ts status -r /custom/rocm-smi` |
-| `dashboard` | 顯示所有系統信息的儀表板 | `pnpm exec tsx src/cli/index.ts dashboard` |
-| `dashboard --json` | JSON 格式輸出 | `pnpm exec tsx src/cli/index.ts dashboard --json` |
-| `temp` | 顯示硬件溫度 (含所有 hwmon 傳感器) | `pnpm exec tsx src/cli/index.ts temp` |
-| `temp -r <path>` | 指定 rocm-smi 路徑 | `pnpm exec tsx src/cli/index.ts temp -r /custom/rocm-smi` |
-| `gpu` | 顯示 ROCm GPU 信息 | `pnpm exec tsx src/cli/index.ts gpu` |
-| `gpu --rocm-path <path>` | 指定 rocm-smi 路徑 | `pnpm exec tsx src/cli/index.ts gpu --rocm-path /custom/path/rocm-smi` |
-| `gpu --json` | JSON 格式輸出 | `pnpm exec tsx src/cli/index.ts gpu --json` |
-| `bcache` | 顯示 Bcache 統計 | `pnpm exec tsx src/cli/index.ts bcache` |
-| `bcache -p <period>` | 統計周期 (5min/hour/day/total) | `pnpm exec tsx src/cli/index.ts bcache -p hour` |
-| `bcache --json` | JSON 格式輸出 | `pnpm exec tsx src/cli/index.ts bcache --json` |
-| `processes` | 顯示進程列表 | `pnpm exec tsx src/cli/index.ts processes` |
-| `processes -l 20` | 顯示前 20 個進程 | `pnpm exec tsx src/cli/index.ts processes -l 20` |
-| `watch` | 持續監控資源 | `pnpm exec tsx src/cli/index.ts watch` |
-| `watch -i 2000` | 每 2 秒更新 | `pnpm exec tsx src/cli/index.ts watch -i 2000` |
-| `screenshot` | 截取螢幕截圖 | `pnpm exec tsx src/cli/index.ts screenshot` |
-| `screenshot -o /path/img.png` | 指定輸出路徑 | `pnpm exec tsx src/cli/index.ts screenshot -o ~/screenshot.png` |
-| `watch-files` | 監控文件變化 | `pnpm exec tsx src/cli/index.ts watch-files -p "/tmp,/home"` |
+| `status` | 顯示系統資源狀態 | `pnpm dev status` |
+| `status --json` | JSON 格式輸出 | `pnpm dev status --json` |
+| `status -r <path>` | 指定 rocm-smi 路徑 | `pnpm dev status -r /custom/rocm-smi` |
+| `dashboard` | 顯示所有系統信息的儀表板 | `pnpm dev dashboard` |
+| `dashboard --json` | JSON 格式輸出 | `pnpm dev dashboard --json` |
+| `temp` | 顯示硬件溫度 (含所有 hwmon 傳感器) | `pnpm dev temp` |
+| `temp -r <path>` | 指定 rocm-smi 路徑 | `pnpm dev temp -r /custom/rocm-smi` |
+| `gpu` | 顯示 ROCm GPU 信息 | `pnpm dev gpu` |
+| `gpu --rocm-path <path>` | 指定 rocm-smi 路徑 | `pnpm dev gpu --rocm-path /custom/path/rocm-smi` |
+| `gpu --json` | JSON 格式輸出 | `pnpm dev gpu --json` |
+| `bcache` | 顯示 Bcache 統計 | `pnpm dev bcache` |
+| `bcache -p <period>` | 統計周期 (5min/hour/day/total) | `pnpm dev bcache -p hour` |
+| `bcache --json` | JSON 格式輸出 | `pnpm dev bcache --json` |
+| `processes` | 顯示進程列表 | `pnpm dev processes` |
+| `processes -l 20` | 顯示前 20 個進程 | `pnpm dev processes -l 20` |
+| `watch` | 持續監控資源 | `pnpm dev watch` |
+| `watch -i 2000` | 每 2 秒更新 | `pnpm dev watch -i 2000` |
+| `screenshot` | 截取螢幕截圖 | `pnpm dev screenshot` |
+| `screenshot -o <path>` | 指定輸出路徑 | `pnpm dev screenshot -o ~/screenshot.png` |
+| `watch-files` | 監控文件變化 | `pnpm dev watch-files -p "/tmp,/home"` |
 
 ### 程序化使用
 
